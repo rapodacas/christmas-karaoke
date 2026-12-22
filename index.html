@@ -80,19 +80,20 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// All ids verified embeddable (playableInEmbed:true). alt = tested backup.
 const SONGS = [
-  {t:"We Wish You a Merry Christmas", by:"Sing King", id:"6UcWuv1dwlU"},
-  {t:"Joy to the World", by:"Sing King", id:"XwYW2K1vN_A"},
-  {t:"Silent Night", by:"Sing King", id:"i_WCFUGCv6M"},
-  {t:"O Come, All Ye Faithful", by:"Sing King", id:"4cWhYRTCs70"},
-  {t:"The 12 Days of Christmas", by:"Traditional · karaoke w/ lyrics", id:"oeiUngUO57A"},
-  {t:"Carol of the Bells", by:"Karaoke w/ lyrics — instrumental", id:"cGFR8fL7xME"},
+  {t:"We Wish You a Merry Christmas", by:"Love to Sing", id:"xTkANTwPyjs", alt:"XcJYhPggqiA"},
+  {t:"Joy to the World", by:"Instrumental + lyrics", id:"5dwt3-nTk58", alt:"oQrh3ZpbNqM"},
+  {t:"Silent Night", by:"Love to Sing", id:"VJrAaNwXvPw", alt:"1pCappqTxDY"},
+  {t:"O Come, All Ye Faithful", by:"Karaoke w/ lyrics — no lead vocal", id:"ZvXHjGOcMbA", alt:"U4e9r5pkT-Q"},
+  {t:"The 12 Days of Christmas", by:"Traditional · karaoke w/ lyrics", id:"oeiUngUO57A", alt:"oZppVhQPs4k"},
+  {t:"Carol of the Bells", by:"Karaoke w/ lyrics — instrumental", id:"cGFR8fL7xME", alt:"EaBgJudAdhU"},
   {t:"O Holy Night", by:"Karaoke w/ lyrics", id:"4qIAAzv9APU", alt:"6cJlBXccEAM"},
-  {t:"Feliz Navidad", by:"Sing King · José Feliciano", id:"3qTDEpO7k8s"},
-  {t:"Hark! The Herald Angels Sing", by:"Sing King", id:"mr1aLAWZgUI"},
+  {t:"Feliz Navidad", by:"José Feliciano · karaoke w/ lyrics", id:"shkYVsXhq9s", alt:"74YQEb30y6w"},
+  {t:"Hark! The Herald Angels Sing", by:"Love to Sing", id:"akC8IbHSaGg", alt:"6kkVJGq4WzA"},
   {t:"Mary, Did You Know?", by:"Karaoke guide + lyrics", id:"9Vuqu2Ry--s", alt:"f7xTGGqbrBI"},
-  {t:"Santa Baby", by:"Eartha Kitt · instrumental + lyrics", id:"xdEKrrM5_Ng"},
-  {t:"Mele Kalikimaka", by:"Party Tyme · Bing Crosby style", id:"reGdM3IFlb4"},
+  {t:"Santa Baby", by:"Eartha Kitt · instrumental + lyrics", id:"xdEKrrM5_Ng", alt:"WwtqmQ5Ltok"},
+  {t:"Mele Kalikimaka", by:"Party Tyme · Bing Crosby style", id:"reGdM3IFlb4", alt:"0gc5RjCYL8k"},
 ];
 
 var player, ready=false, cur=-1, playing=false;
