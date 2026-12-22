@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f17">
+<title>🎄 Christmas Karaoke 🎤</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:#f3f0e9;background:#0b1f17;
+       background-image:radial-gradient(circle at 18% 8%,#14402c 0,transparent 42%),radial-gradient(circle at 86% 14%,#5c1f24 0,transparent 38%),radial-gradient(circle at 50% 108%,#0e2c3a 0,transparent 60%);
+       display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{text-align:center;padding:12px 12px 6px}
+  h1{font-size:21px;margin:0;letter-spacing:.01em}
+  .hint{color:#9fb4a8;font-size:12.5px;margin:3px 0 0}
+  .stage{max-width:900px;width:100%;margin:0 auto;padding:8px 12px}
+  .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
+          border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  #player,#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;color:#cfe0d6}
+  .idle .big{font-size:40px}
+  .nowbar{display:flex;align-items:center;gap:10px;max-width:900px;width:100%;margin:10px auto 0;padding:0 12px}
+  .np{flex:1;min-width:0}
+  .np .l{font-size:12px;color:#8aa399;text-transform:uppercase;letter-spacing:.08em}
+  .np .t{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .controls{display:flex;gap:8px;justify-content:center;max-width:900px;width:100%;margin:12px auto 4px;padding:0 12px;flex-wrap:wrap}
+  .controls button{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:11px 15px;font-size:15px;font-weight:600;cursor:pointer;min-width:52px}
+  .controls button:hover{background:#265139}
+  .controls button:active{transform:translateY(1px)}
+  .controls .main{background:#c0392b;border-color:#e0574a;font-size:17px;padding:11px 22px}
+  .controls .main:hover{background:#d8453a}
+  .list{max-width:900px;width:100%;margin:12px auto 30px;padding:0 12px;display:flex;flex-direction:column;gap:8px}
+  .song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+        border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .12s}
+  .song:hover{background:rgba(255,255,255,.09)}
+  .song.cur{background:rgba(192,57,43,.22);border-color:#c0392b}
+  .song.cur .num{color:#ff9f93}
+  .num{font-size:17px;font-weight:700;color:#e8b84b;min-width:26px;text-align:center}
+  .meta{flex:1;min-width:0}
+  .title{font-size:16px;font-weight:600;line-height:1.2}
+  .by{font-size:11.5px;color:#9fb4a8;margin-top:1px}
+  .eq{flex:0 0 auto;color:#7be0a5;font-size:16px;width:20px;text-align:center;opacity:0}
+  .song.cur .eq{opacity:1}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222d28;border:1px solid #3a5a49;color:#eaf5ee;
+         padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;box-shadow:0 4px 18px rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1}
+  .toast a{color:#88b7ff}
+  #install{display:none}
+</style></head><body>
+<header>
+  <h1>🎄 Christmas Karaoke 🎤</h1>
+  <p class="hint">Instrumental + words on screen · tap a song or press ▶ · it auto-plays the next one</p>
+</header>
+
+<div class="stage">
+  <div class="screen">
+    <div id="player"></div>
+    <div class="idle" id="idle"><div class="big">🎤🎄</div><div>Pick a song below to start singing</div></div>
+  </div>
+</div>
+
+<div class="nowbar">
+  <div class="np"><div class="l">Now playing</div><div class="t" id="nowTitle">—</div></div>
+</div>
+
+<div class="controls">
+  <button onclick="prev()" title="Previous">⏮</button>
+  <button class="main" id="pp" onclick="togglePlay()">▶ Play</button>
+  <button onclick="next()" title="Next">⏭</button>
+  <button onclick="shuffle()" title="Shuffle">🔀</button>
+  <button id="install" onclick="doInstall()">⬇ Install</button>
+</div>
+
+<div class="list" id="list"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SONGS = [
+  {t:"We Wish You a Merry Christmas", by:"Sing King", id:"6UcWuv1dwlU"},
+  {t:"Joy to the World", by:"Sing King", id:"XwYW2K1vN_A"},
+  {t:"Silent Night", by:"Sing King", id:"i_WCFUGCv6M"},
+  {t:"O Come, All Ye Faithful", by:"Sing King", id:"4cWhYRTCs70"},
+  {t:"The 12 Days of Christmas", by:"Traditional · karaoke w/ lyrics", id:"oeiUngUO57A"},
+  {t:"Carol of the Bells", by:"Karaoke w/ lyrics — instrumental", id:"cGFR8fL7xME"},
+  {t:"O Holy Night", by:"Karaoke w/ lyrics", id:"4qIAAzv9APU", alt:"6cJlBXccEAM"},
+  {t:"Feliz Navidad", by:"Sing King · José Feliciano", id:"3qTDEpO7k8s"},
+  {t:"Hark! The Herald Angels Sing", by:"Sing King", id:"mr1aLAWZgUI"},
+  {t:"Mary, Did You Know?", by:"Karaoke guide + lyrics", id:"9Vuqu2Ry--s", alt:"f7xTGGqbrBI"},
+  {t:"Santa Baby", by:"Eartha Kitt · instrumental + lyrics", id:"xdEKrrM5_Ng"},
+  {t:"Mele Kalikimaka", by:"Party Tyme · Bing Crosby style", id:"reGdM3IFlb4"},
+];
+
+var player, ready=false, cur=-1, playing=false;
+
+// ---- YouTube IFrame API ----
+(function(){var s=document.createElement('script');s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);})();
+window.onYouTubeIframeAPIReady=function(){
+  player=new YT.Player('player',{
+    playerVars:{playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},
+    events:{
+      onReady:function(){ready=true;},
+      onStateChange:function(e){
+        if(e.data===YT.PlayerState.ENDED){next();}
+        if(e.data===YT.PlayerState.PLAYING){playing=true;setPP();}
+        if(e.data===YT.PlayerState.PAUSED){playing=false;setPP();}
+      },
+      onError:function(e){
+        // 101/150 = embedding disabled; 100 = removed; 2/5 = bad param
+        var s=SONGS[cur]||{};
+        var link='https://www.youtube.com/watch?v='+(s.alt||s.id);
+        toast("Can't embed this one. <a href='"+link+"' target='_blank' rel='noopener'>Open on YouTube</a> — skipping…");
+        setTimeout(next,2500);
+      }
+    }
+  });
+};
+
+function play(i){
+  if(i<0||i>=SONGS.length)return;
+  cur=i;
+  document.getElementById('idle').style.display='none';
+  document.getElementById('nowTitle').textContent=SONGS[i].t;
+  if(ready&&player&&player.loadVideoById){player.loadVideoById(SONGS[i].id);playing=true;}
+  setPP();highlight();
+}
+function next(){ play(cur<0?0:(cur+1)%SONGS.length); }
+function prev(){ play(cur<=0?SONGS.length-1:cur-1); }
+function shuffle(){ var n;do{n=Math.floor(Math.random()*SONGS.length);}while(n===cur&&SONGS.length>1);play(n); }
+function togglePlay(){
+  if(cur<0){play(0);return;}
+  if(!player)return;
+  if(playing){player.pauseVideo();}else{player.playVideo();}
+}
+function setPP(){document.getElementById('pp').textContent=playing?'⏸ Pause':'▶ Play';}
+function highlight(){
+  document.querySelectorAll('.song').forEach(function(el,i){el.classList.toggle('cur',i===cur);});
+}
+function render(){
+  var L=document.getElementById('list');L.innerHTML='';
+  SONGS.forEach(function(s,i){
+    var d=document.createElement('div');d.className='song';d.onclick=function(){play(i);};
+    d.innerHTML='<div class="num">'+(i+1)+'</div><div class="meta"><div class="title">'+s.t+'</div><div class="by">'+s.by+'</div></div><div class="eq">♪</div>';
+    L.appendChild(d);
+  });
+}
+var tT;
+function toast(html){var t=document.getElementById('toast');t.innerHTML=html;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},5000);}
+render();
+
+// ---- PWA install + service worker ----
+var deferred;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;document.getElementById('install').style.display='';});
+function doInstall(){if(deferred){deferred.prompt();deferred=null;document.getElementById('install').style.display='none';}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body></html>

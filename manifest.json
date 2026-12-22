@@ -1,0 +1,14 @@
+{
+  "name": "Christmas Karaoke",
+  "short_name": "Karaoke",
+  "description": "Family Christmas karaoke — instrumental backing with on-screen lyrics. In-app player, auto-advancing queue.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1f17",
+  "theme_color": "#0b1f17",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
