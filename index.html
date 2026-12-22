@@ -25,9 +25,14 @@
   .tvnote{text-align:center;color:#9fb4a8;font-size:clamp(11px,1.2vw,15px);margin:5px auto 0;max-width:620px;padding:0 12px}
   .yt{flex:0 0 auto;color:#88b7ff;text-decoration:none;font-size:18px;padding:4px 8px;border-radius:8px}
   .yt:hover{background:rgba(255,255,255,.08)}
-  .stage{width:100%;margin:0 auto;padding:6px 12px;display:flex;justify-content:center}
-  /* Fill as much of the screen as fits (height- OR width-limited), so it's big on a TV. */
-  .screen{position:relative;width:min(96vw, calc((100vh - 230px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
+  /* Landscape layout: big player on the left, song list sidebar on the right. */
+  .main{flex:1;display:flex;gap:16px;width:100%;max-width:1900px;margin:0 auto;padding:4px 16px 14px;min-height:0;align-items:stretch}
+  .left{flex:1;min-width:0;display:flex;flex-direction:column}
+  .side{width:clamp(300px,26vw,440px);display:flex;flex-direction:column;min-height:0}
+  .sidehead{font-size:clamp(16px,1.6vw,22px);font-weight:700;color:#cfe0d6;padding:2px 6px 8px}
+  .stage{width:100%;margin:0 auto;display:flex;justify-content:center}
+  /* As big as fits: height-limited by the column, width from 16:9, never wider than the column. */
+  .screen{position:relative;width:min(100%, calc((100vh - 290px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
           border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 24px rgba(0,0,0,.45)}
   .screen:fullscreen{width:100vw;height:100vh;border-radius:0;border:0}
   .screen:-webkit-full-screen{width:100vw;height:100vh;border-radius:0}
@@ -44,16 +49,16 @@
   .controls button:active{transform:translateY(1px)}
   .controls .main{background:#c0392b;border-color:#e0574a;font-size:17px;padding:11px 22px}
   .controls .main:hover{background:#d8453a}
-  .list{max-width:1100px;width:100%;margin:12px auto 30px;padding:0 12px;display:flex;flex-direction:column;gap:8px}
+  .list{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 4px 10px;display:flex;flex-direction:column;gap:9px}
   .song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
-        border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .12s}
+        border-radius:12px;padding:clamp(11px,1.3vw,16px) clamp(12px,1.2vw,16px);cursor:pointer;transition:background .12s}
   .song:hover{background:rgba(255,255,255,.09)}
   .song.cur{background:rgba(192,57,43,.22);border-color:#c0392b}
   .song.cur .num{color:#ff9f93}
-  .num{font-size:17px;font-weight:700;color:#e8b84b;min-width:26px;text-align:center}
+  .num{font-size:clamp(17px,1.7vw,24px);font-weight:700;color:#e8b84b;min-width:28px;text-align:center}
   .meta{flex:1;min-width:0}
-  .title{font-size:16px;font-weight:600;line-height:1.2}
-  .by{font-size:11.5px;color:#9fb4a8;margin-top:1px}
+  .title{font-size:clamp(16px,1.6vw,23px);font-weight:600;line-height:1.2}
+  .by{font-size:clamp(11.5px,1.1vw,15px);color:#9fb4a8;margin-top:1px}
   .eq{flex:0 0 auto;color:#7be0a5;font-size:16px;width:20px;text-align:center;opacity:0}
   .song.cur .eq{opacity:1}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222d28;border:1px solid #3a5a49;color:#eaf5ee;
@@ -61,6 +66,15 @@
   .toast.show{opacity:1}
   .toast a{color:#88b7ff}
   #install{display:none}
+  /* Phones / portrait: stack player over list (no sidebar). */
+  @media (max-width:860px), (orientation:portrait){
+    .main{flex-direction:column;padding:4px 12px 20px}
+    .left{flex:none}
+    .side{width:100%}
+    .sidehead{padding-top:8px}
+    .list{overflow:visible;flex:none}
+    .screen{width:min(100%, calc((100vh - 320px) * 16 / 9))}
+  }
 </style></head><body>
 <header>
   <h1>🎄 Christmas Karaoke 🎤</h1>
@@ -70,27 +84,31 @@
 <div class="tvbar"><a class="tvbtn" id="tvall" href="#" target="_blank" rel="noopener">📺 Play all on the TV (YouTube)</a></div>
 <p class="tvnote">On a smart TV, the built-in browser can't play the embedded video. Tap this on your <b>phone</b> → it opens the 12-song queue in the YouTube app → press <b>Cast</b> to your TV. Or open YouTube on the TV itself. The player below works great on a phone, laptop, or HDMI-connected computer.</p>
 
-<div class="stage">
-  <div class="screen">
-    <div id="player"></div>
-    <div class="idle" id="idle"><div class="big">🎤🎄</div><div>Pick a song below to start singing</div></div>
+<div class="main">
+  <div class="left">
+    <div class="stage">
+      <div class="screen">
+        <div id="player"></div>
+        <div class="idle" id="idle"><div class="big">🎤🎄</div><div>Pick a song to start singing</div></div>
+      </div>
+    </div>
+    <div class="nowbar">
+      <div class="np"><div class="l">Now playing</div><div class="t" id="nowTitle">—</div></div>
+    </div>
+    <div class="controls">
+      <button onclick="prev()" title="Previous">⏮</button>
+      <button class="main" id="pp" onclick="togglePlay()">▶ Play</button>
+      <button onclick="next()" title="Next">⏭</button>
+      <button onclick="shuffle()" title="Shuffle">🔀</button>
+      <button onclick="fs()" title="Fullscreen (big on TV)">⛶ Full</button>
+      <button id="install" onclick="doInstall()">⬇ Install</button>
+    </div>
   </div>
+  <aside class="side">
+    <div class="sidehead">🎵 Songs</div>
+    <div class="list" id="list"></div>
+  </aside>
 </div>
-
-<div class="nowbar">
-  <div class="np"><div class="l">Now playing</div><div class="t" id="nowTitle">—</div></div>
-</div>
-
-<div class="controls">
-  <button onclick="prev()" title="Previous">⏮</button>
-  <button class="main" id="pp" onclick="togglePlay()">▶ Play</button>
-  <button onclick="next()" title="Next">⏭</button>
-  <button onclick="shuffle()" title="Shuffle">🔀</button>
-  <button onclick="fs()" title="Fullscreen (big on TV)">⛶ Full</button>
-  <button id="install" onclick="doInstall()">⬇ Install</button>
-</div>
-
-<div class="list" id="list"></div>
 <div class="toast" id="toast"></div>
 
 <script>
