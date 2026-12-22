@@ -15,26 +15,29 @@
   body{font-family:"Segoe UI",system-ui,sans-serif;color:#f3f0e9;background:#0b1f17;
        background-image:radial-gradient(circle at 18% 8%,#14402c 0,transparent 42%),radial-gradient(circle at 86% 14%,#5c1f24 0,transparent 38%),radial-gradient(circle at 50% 108%,#0e2c3a 0,transparent 60%);
        display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  header{text-align:center;padding:12px 12px 6px}
-  h1{font-size:21px;margin:0;letter-spacing:.01em}
-  .hint{color:#9fb4a8;font-size:12.5px;margin:3px 0 0}
-  .stage{max-width:900px;width:100%;margin:0 auto;padding:8px 12px}
-  .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
+  header{text-align:center;padding:10px 12px 4px}
+  h1{font-size:clamp(21px,3.4vw,44px);margin:0;letter-spacing:.01em}
+  .hint{color:#9fb4a8;font-size:clamp(12.5px,1.4vw,20px);margin:3px 0 0}
+  .stage{width:100%;margin:0 auto;padding:6px 12px;display:flex;justify-content:center}
+  /* Fill as much of the screen as fits (height- OR width-limited), so it's big on a TV. */
+  .screen{position:relative;width:min(96vw, calc((100vh - 230px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
           border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  .screen:fullscreen{width:100vw;height:100vh;border-radius:0;border:0}
+  .screen:-webkit-full-screen{width:100vw;height:100vh;border-radius:0}
   #player,#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;color:#cfe0d6}
   .idle .big{font-size:40px}
-  .nowbar{display:flex;align-items:center;gap:10px;max-width:900px;width:100%;margin:10px auto 0;padding:0 12px}
-  .np{flex:1;min-width:0}
-  .np .l{font-size:12px;color:#8aa399;text-transform:uppercase;letter-spacing:.08em}
-  .np .t{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .controls{display:flex;gap:8px;justify-content:center;max-width:900px;width:100%;margin:12px auto 4px;padding:0 12px;flex-wrap:wrap}
-  .controls button{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:11px 15px;font-size:15px;font-weight:600;cursor:pointer;min-width:52px}
+  .nowbar{display:flex;align-items:center;gap:10px;max-width:1100px;width:100%;margin:10px auto 0;padding:0 12px}
+  .np{flex:1;min-width:0;text-align:center}
+  .np .l{font-size:clamp(12px,1.2vw,16px);color:#8aa399;text-transform:uppercase;letter-spacing:.08em}
+  .np .t{font-size:clamp(17px,2.4vw,32px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .controls{display:flex;gap:10px;justify-content:center;max-width:1100px;width:100%;margin:12px auto 4px;padding:0 12px;flex-wrap:wrap}
+  .controls button{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:clamp(11px,1.4vw,18px) clamp(15px,1.8vw,26px);font-size:clamp(15px,1.7vw,22px);font-weight:600;cursor:pointer;min-width:52px}
   .controls button:hover{background:#265139}
   .controls button:active{transform:translateY(1px)}
   .controls .main{background:#c0392b;border-color:#e0574a;font-size:17px;padding:11px 22px}
   .controls .main:hover{background:#d8453a}
-  .list{max-width:900px;width:100%;margin:12px auto 30px;padding:0 12px;display:flex;flex-direction:column;gap:8px}
+  .list{max-width:1100px;width:100%;margin:12px auto 30px;padding:0 12px;display:flex;flex-direction:column;gap:8px}
   .song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
         border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .12s}
   .song:hover{background:rgba(255,255,255,.09)}
@@ -73,6 +76,7 @@
   <button class="main" id="pp" onclick="togglePlay()">▶ Play</button>
   <button onclick="next()" title="Next">⏭</button>
   <button onclick="shuffle()" title="Shuffle">🔀</button>
+  <button onclick="fs()" title="Fullscreen (big on TV)">⛶ Full</button>
   <button id="install" onclick="doInstall()">⬇ Install</button>
 </div>
 
@@ -138,6 +142,11 @@ function togglePlay(){
   if(playing){player.pauseVideo();}else{player.playVideo();}
 }
 function setPP(){document.getElementById('pp').textContent=playing?'⏸ Pause':'▶ Play';}
+function fs(){var el=document.querySelector('.screen');var d=document;
+  if(!d.fullscreenElement&&!d.webkitFullscreenElement){
+    (el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen||function(){}).call(el);
+  }else{(d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d);}}
+document.addEventListener('keydown',function(e){if(e.key==='f'||e.key==='F')fs();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key===' '){e.preventDefault();togglePlay();}});
 function highlight(){
   document.querySelectorAll('.song').forEach(function(el,i){el.classList.toggle('cur',i===cur);});
 }
