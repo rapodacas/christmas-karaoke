@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f17">
 <title>🎄 Christmas Karaoke 🎤</title>
 <link rel="manifest" href="manifest.json">
@@ -16,20 +16,20 @@
        background-image:radial-gradient(circle at 18% 8%,#14402c 0,transparent 42%),radial-gradient(circle at 86% 14%,#5c1f24 0,transparent 38%),radial-gradient(circle at 50% 108%,#0e2c3a 0,transparent 60%);
        display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   header{text-align:center;padding:10px 12px 4px}
-  h1{font-size:26px;margin:0;letter-spacing:.01em}
-  .hint{color:#9fb4a8;font-size:14px;margin:3px 0 0}
+  h1{font-size:4.8vh;margin:0;letter-spacing:.01em}
+  .hint{color:#9fb4a8;font-size:2vh;margin:3px 0 0}
   .tvbar{max-width:1100px;margin:8px auto 0;padding:0 12px;display:flex;justify-content:center}
   .tvbtn{display:inline-flex;align-items:center;gap:8px;background:#2a5c8a;border:1px solid #3f7cb5;color:#fff;
-         text-decoration:none;font-weight:700;font-size:17px;padding:10px 18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+         text-decoration:none;font-weight:700;font-size:2.8vh;padding:1.1vh 2.2vh;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
   .tvbtn:hover{background:#346ba0}
-  .tvnote{text-align:center;color:#9fb4a8;font-size:13px;margin:5px auto 0;max-width:720px;padding:0 12px}
+  .tvnote{text-align:center;color:#9fb4a8;font-size:1.9vh;margin:5px auto 0;max-width:720px;padding:0 12px}
   .yt{flex:0 0 auto;color:#88b7ff;text-decoration:none;font-size:18px;padding:4px 8px;border-radius:8px}
   .yt:hover{background:rgba(255,255,255,.08)}
   /* Landscape layout: big player on the left, song list sidebar on the right. */
   .main{flex:1;display:flex;gap:16px;width:100%;max-width:1900px;margin:0 auto;padding:4px 16px 14px;min-height:0;align-items:stretch}
   .left{flex:1;min-width:0;display:flex;flex-direction:column}
   .side{width:340px;display:flex;flex-direction:column;min-height:0}
-  .sidehead{font-size:20px;font-weight:700;color:#cfe0d6;padding:2px 6px 8px}
+  .sidehead{font-size:3.4vh;font-weight:700;color:#cfe0d6;padding:2px 6px 8px}
   .stage{width:100%;margin:0 auto;display:flex;justify-content:center}
   /* As big as fits: height-limited by the column, width from 16:9, never wider than the column. */
   .screen{position:relative;width:min(100%, calc((100vh - 290px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
@@ -41,24 +41,24 @@
   .idle .big{font-size:40px}
   .nowbar{display:flex;align-items:center;gap:10px;max-width:1100px;width:100%;margin:10px auto 0;padding:0 12px}
   .np{flex:1;min-width:0;text-align:center}
-  .np .l{font-size:14px;color:#8aa399;text-transform:uppercase;letter-spacing:.08em}
-  .np .t{font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .np .l{font-size:2vh;color:#8aa399;text-transform:uppercase;letter-spacing:.08em}
+  .np .t{font-size:4.4vh;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .controls{display:flex;gap:10px;justify-content:center;max-width:1100px;width:100%;margin:12px auto 4px;padding:0 12px;flex-wrap:wrap}
-  .controls button{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:12px 18px;font-size:18px;font-weight:600;cursor:pointer;min-width:52px}
+  .controls button{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:1.4vh 2.4vh;font-size:3vh;font-weight:600;cursor:pointer;min-width:52px}
   .controls button:hover{background:#265139}
   .controls button:active{transform:translateY(1px)}
   .controls .main{background:#c0392b;border-color:#e0574a;font-size:17px;padding:11px 22px}
   .controls .main:hover{background:#d8453a}
   .list{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 4px 10px;display:flex;flex-direction:column;gap:9px}
   .song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
-        border-radius:12px;padding:13px 14px;cursor:pointer;transition:background .12s}
+        border-radius:12px;padding:1.6vh 1.4vh;cursor:pointer;transition:background .12s}
   .song:hover{background:rgba(255,255,255,.09)}
   .song.cur{background:rgba(192,57,43,.22);border-color:#c0392b}
   .song.cur .num{color:#ff9f93}
-  .num{font-size:20px;font-weight:700;color:#e8b84b;min-width:28px;text-align:center}
+  .num{font-size:3.4vh;font-weight:700;color:#e8b84b;min-width:1.6em;text-align:center}
   .meta{flex:1;min-width:0}
-  .title{font-size:19px;font-weight:600;line-height:1.2}
-  .by{font-size:13px;color:#9fb4a8;margin-top:1px}
+  .title{font-size:3.2vh;font-weight:600;line-height:1.2}
+  .by{font-size:2vh;color:#9fb4a8;margin-top:1px}
   .eq{flex:0 0 auto;color:#7be0a5;font-size:16px;width:20px;text-align:center;opacity:0}
   .song.cur .eq{opacity:1}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222d28;border:1px solid #3a5a49;color:#eaf5ee;
@@ -66,40 +66,18 @@
   .toast.show{opacity:1}
   .toast a{color:#88b7ff}
   #install{display:none}
-  /* Big screens / TVs: scale text way up (plain px, no clamp — webOS browser doesn't support clamp). */
-  @media (min-width:1100px){
-    h1{font-size:42px}
-    .hint{font-size:19px}
-    .tvbtn{font-size:23px;padding:13px 24px}
-    .tvnote{font-size:17px;max-width:900px}
-    .sidehead{font-size:30px}
-    .np .l{font-size:18px}
-    .np .t{font-size:38px}
-    .controls button{font-size:25px;padding:16px 28px;border-radius:13px}
-    .song{padding:18px 18px}
-    .num{font-size:32px;min-width:38px}
-    .title{font-size:30px}
-    .by{font-size:18px}
-  }
-  @media (min-width:1600px){
-    .side{width:440px}
-    h1{font-size:56px}
-    .sidehead{font-size:40px}
-    .np .t{font-size:50px}
-    .controls button{font-size:32px;padding:20px 34px}
-    .num{font-size:40px;min-width:46px}
-    .title{font-size:40px}
-    .by{font-size:22px}
-    .tvbtn{font-size:28px}
-  }
-  /* Phones / portrait: stack player over list (no sidebar). */
+  /* Phones: vh fonts get oversized on tall narrow screens — scale down to comfortable px, and stack player over list. */
   @media (max-width:860px), (orientation:portrait){
     .main{flex-direction:column;padding:4px 12px 20px}
     .left{flex:none}
     .side{width:100%}
-    .sidehead{padding-top:8px}
+    .sidehead{padding-top:8px;font-size:19px}
     .list{overflow:visible;flex:none}
     .screen{width:min(100%, calc((100vh - 320px) * 16 / 9))}
+    h1{font-size:22px}.hint{font-size:12.5px}.tvbtn{font-size:15px;padding:10px 16px}.tvnote{font-size:11.5px}
+    .np .l{font-size:12px}.np .t{font-size:20px}
+    .controls button{font-size:15px;padding:11px 15px}
+    .song{padding:12px 13px}.num{font-size:18px}.title{font-size:17px}.by{font-size:12px}
   }
 </style></head><body>
 <header>
