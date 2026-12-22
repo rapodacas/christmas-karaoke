@@ -1,5 +1,5 @@
 // Christmas Karaoke — app-shell service worker
-const CACHE = 'xmas-karaoke-v6';
+const CACHE = 'xmas-karaoke-v7';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
