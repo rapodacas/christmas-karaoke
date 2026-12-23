@@ -28,7 +28,7 @@
   /* Landscape layout: big player on the left, song list sidebar on the right. */
   .main{flex:1;display:flex;gap:16px;width:100%;max-width:1900px;margin:0 auto;padding:4px 16px 14px;min-height:0;align-items:stretch}
   .left{flex:1;min-width:0;display:flex;flex-direction:column}
-  .side{width:340px;display:flex;flex-direction:column;min-height:0}
+  .side{width:560px;display:flex;flex-direction:column;min-height:0}
   .sidehead{font-size:3.4vh;font-weight:700;color:#cfe0d6;padding:2px 6px 8px}
   .stage{width:100%;margin:0 auto;display:flex;justify-content:center}
   /* As big as fits: height-limited by the column, width from 16:9, never wider than the column. */
@@ -57,7 +57,7 @@
   .song.cur .num{color:#ff9f93}
   .num{font-size:3.4vh;font-weight:700;color:#e8b84b;min-width:1.6em;text-align:center}
   .meta{flex:1;min-width:0}
-  .title{font-size:3.2vh;font-weight:600;line-height:1.2}
+  .title{font-size:3.2vh;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .by{font-size:2vh;color:#9fb4a8;margin-top:1px}
   .eq{flex:0 0 auto;color:#7be0a5;font-size:16px;width:20px;text-align:center;opacity:0}
   .song.cur .eq{opacity:1}
@@ -77,7 +77,7 @@
     h1{font-size:22px}.hint{font-size:12.5px}.tvbtn{font-size:15px;padding:10px 16px}.tvnote{font-size:11.5px}
     .np .l{font-size:12px}.np .t{font-size:20px}
     .controls button{font-size:15px;padding:11px 15px}
-    .song{padding:12px 13px}.num{font-size:18px}.title{font-size:17px}.by{font-size:12px}
+    .song{padding:12px 13px}.num{font-size:18px}.title{font-size:17px;white-space:normal;overflow:visible}.by{font-size:12px}
   }
 </style></head><body>
 <header>
