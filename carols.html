@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f17">
-<title>🎄 Caroling Lyrics</title>
+<title>🎄 Caroling Lyrics + Chords</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -14,10 +14,11 @@
        padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
        -webkit-text-size-adjust:100%}
   header{position:sticky;top:0;z-index:5;background:rgba(9,26,19,.96);backdrop-filter:blur(6px);
-         padding:12px 14px;border-bottom:1px solid #1f4030;display:flex;align-items:center;gap:10px}
-  header h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hbtn{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:10px;padding:8px 12px;font-size:16px;font-weight:600;cursor:pointer}
+         padding:12px 14px;border-bottom:1px solid #1f4030;display:flex;align-items:center;gap:8px}
+  header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbtn{background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:10px;padding:8px 11px;font-size:16px;font-weight:600;cursor:pointer}
   .hbtn:active{transform:translateY(1px)}
+  .hbtn.on{background:#3a5a2c;border-color:#5c8a3f;color:#ddffcf}
   .wrap{max-width:720px;margin:0 auto;padding:12px 14px 60px}
 
   /* LIST */
@@ -28,14 +29,23 @@
         padding:16px 15px;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:60px}
   .card:active{background:rgba(192,57,43,.22);border-color:#c0392b}
   .card .n{color:#e8b84b;font-weight:700;min-width:1.5em}
+  .card .k{margin-left:auto;font-size:12px;color:#8fc9a6;font-weight:700;background:rgba(127,208,160,.12);border:1px solid rgba(127,208,160,.3);border-radius:20px;padding:2px 8px}
   .note{margin-top:20px;color:#8aa399;font-size:13px;line-height:1.5;border-top:1px solid #1f4030;padding-top:14px}
 
   /* READER */
   #reader{display:none}
-  .song-title{font-size:26px;font-weight:700;margin:6px 0 16px;color:#fff;line-height:1.2}
-  .verse{margin:0 0 20px;font-size:var(--fs);line-height:1.5}
+  .song-title{font-size:26px;font-weight:700;margin:6px 0 2px;color:#fff;line-height:1.2}
+  .keyline{font-size:13px;color:#8fc9a6;margin:0 0 16px;font-weight:700}
+  .verse{margin:0 0 22px;font-size:var(--fs);line-height:2.0}
   .verse.refrain{color:#ffd98a;font-style:italic;border-left:3px solid #c9a24a;padding-left:14px}
-  .verse .vn{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7fa890;margin-bottom:5px;font-style:normal}
+  .verse.refrain .c{color:#ffe9b0}
+  .verse .vn{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7fa890;margin-bottom:7px;font-style:normal}
+  /* inline chord token above the syllable */
+  .c{color:#ffd98a;font-weight:700;font-size:.66em;font-family:"Segoe UI",Arial,sans-serif;font-style:normal;
+     vertical-align:top;position:relative;top:-.55em;margin:0 1px;white-space:nowrap}
+  body.nochords .c{display:none}
+  body.nochords .verse{line-height:1.5}
+
   .navbar{position:fixed;left:0;right:0;bottom:0;background:rgba(9,26,19,.97);border-top:1px solid #1f4030;
           display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5;max-width:720px;margin:0 auto}
   .navbar button{flex:1;background:#1d3b2c;border:1px solid #2f5a44;color:#eaf5ee;border-radius:11px;padding:13px;font-size:17px;font-weight:600;cursor:pointer}
@@ -46,19 +56,21 @@
 <header>
   <button class="hbtn" id="back" onclick="showList()" style="display:none">‹ Songs</button>
   <h1 id="htitle">🎄 Caroling Lyrics</h1>
+  <button class="hbtn" id="chordBtn" onclick="toggleChords()" title="Show/hide guitar chords">🎸</button>
   <button class="hbtn" onclick="bump(-1)" title="Smaller text">A−</button>
   <button class="hbtn" onclick="bump(1)" title="Bigger text">A＋</button>
 </header>
 
 <div class="wrap">
   <div id="list">
-    <p class="lead">Tap a carol. Big, readable lyrics for singing out in the cold — no music needed. Use <b>A−/A＋</b> to size the text, and keep this open on your phone as you go.</p>
+    <p class="lead">Tap a carol. Big lyrics for singing out in the cold — tap <b>🎸</b> to show or hide guitar chords, and <b>A−/A＋</b> to size the text.</p>
     <div class="grid" id="grid"></div>
-    <p class="note">Traditional public-domain carols. (The modern pop songs from the karaoke app — Feliz Navidad, Mary Did You Know, Santa Baby, Mele Kalikimaka — aren't included here; they're copyrighted and aren't really door-to-door carols anyway.)</p>
+    <p class="note">Traditional public-domain carols. Chords are simplified, easy-key charts (capo &amp; voicings to taste). The modern pop songs from the karaoke app (Feliz Navidad, Mary Did You Know, Santa Baby, Mele Kalikimaka) aren't here — they're copyrighted and aren't really door-to-door carols.</p>
   </div>
 
   <div id="reader">
     <div class="song-title" id="rtitle"></div>
+    <div class="keyline" id="rkey"></div>
     <div id="rbody"></div>
   </div>
 </div>
@@ -70,101 +82,132 @@
 </div>
 
 <script>
-// Traditional, public-domain Christmas carols. r:true marks a refrain/chorus block.
+// Public-domain carols. Lines may carry [Chord] tokens placed above the syllable.
+// k = suggested easy key. Last array element === true marks a refrain/chorus.
 const CAROLS = [
- {t:"Silent Night", v:[
-  ["Silent night, holy night,","All is calm, all is bright","Round yon Virgin Mother and Child.","Holy Infant so tender and mild,","Sleep in heavenly peace,","Sleep in heavenly peace."],
-  ["Silent night, holy night,","Shepherds quake at the sight;","Glories stream from heaven afar,","Heavenly hosts sing Alleluia;","Christ the Saviour is born,","Christ the Saviour is born!"],
-  ["Silent night, holy night,","Son of God, love's pure light.","Radiant beams from Thy holy face,","With the dawn of redeeming grace,","Jesus, Lord, at Thy birth,","Jesus, Lord, at Thy birth."]
+ {t:"Silent Night", k:"C", v:[
+  ["[C]Silent night, holy night,","All is [G7]calm, all is [C]bright","[F]Round yon Virgin [C]Mother and Child,","[F]Holy Infant so [C]tender and mild,","[G7]Sleep in heavenly [C]peace,","[G7]Sleep in [C]heavenly peace."],
+  ["[C]Silent night, holy night,","[G7]Shepherds quake at the [C]sight;","[F]Glories stream from [C]heaven afar,","[F]Heavenly hosts sing [C]Alleluia;","[G7]Christ the Saviour is [C]born,","[G7]Christ the [C]Saviour is born!"],
+  ["[C]Silent night, holy night,","[G7]Son of God, love's pure [C]light.","[F]Radiant beams from [C]Thy holy face,","[F]With the dawn of re[C]deeming grace,","[G7]Jesus, Lord, at Thy [C]birth,","[G7]Jesus, [C]Lord, at Thy birth."]
  ]},
- {t:"Joy to the World", v:[
-  ["Joy to the world! The Lord is come;","Let earth receive her King;","Let every heart prepare Him room,","And heaven and nature sing,","And heaven and nature sing,","And heaven, and heaven and nature sing."],
-  ["Joy to the earth! The Saviour reigns;","Let men their songs employ;","While fields and floods, rocks, hills and plains","Repeat the sounding joy,","Repeat the sounding joy,","Repeat, repeat the sounding joy."],
-  ["He rules the world with truth and grace,","And makes the nations prove","The glories of His righteousness,","And wonders of His love,","And wonders of His love,","And wonders, wonders of His love."]
+ {t:"Joy to the World", k:"D", v:[
+  ["[D]Joy to the world! The Lord is come;","Let earth re[A]ceive her [D]King;","Let every [G]heart pre[D]pare Him room,","And [A]heaven and nature [D]sing,","And [A]heaven and nature [D]sing,","And [D]heaven, and [A]heaven and nature [D]sing."],
+  ["[D]Joy to the earth! The Saviour reigns;","Let men their [A]songs em[D]ploy;","While fields and [G]floods, rocks, [D]hills and plains","Re[A]peat the sounding [D]joy,","Re[A]peat the sounding [D]joy,","Re[D]peat, re[A]peat the sounding [D]joy."],
+  ["[D]He rules the world with truth and grace,","And makes the [A]nations [D]prove","The glories [G]of His [D]righteousness,","And [A]wonders of His [D]love,","And [A]wonders of His [D]love,","And [D]wonders, [A]wonders of His [D]love."]
  ]},
- {t:"Hark! The Herald Angels Sing", v:[
-  ["Hark! the herald angels sing,","“Glory to the newborn King;","Peace on earth, and mercy mild,","God and sinners reconciled!”","Joyful, all ye nations rise,","Join the triumph of the skies;","With the angelic host proclaim,","“Christ is born in Bethlehem!”"],
-  ["Hark! the herald angels sing,","“Glory to the newborn King!”",true],
-  ["Christ, by highest heaven adored,","Christ, the everlasting Lord,","Late in time behold Him come,","Offspring of the Virgin's womb.","Veiled in flesh the Godhead see;","Hail the incarnate Deity,","Pleased as man with man to dwell,","Jesus, our Emmanuel."]
+ {t:"Hark! The Herald Angels Sing", k:"G", v:[
+  ["[G]Hark! the herald [D]angels [G]sing,","“[D]Glory to the [A7]newborn [D]King;","[G]Peace on earth, and [D]mercy [G]mild,","[C]God and [G]sinners re[D]con[G]ciled!”","[D]Joyful, all ye [G]nations [D]rise,","[G]Join the triumph [D]of the [G]skies;","[C]With th'an[G]gelic [D]host pro[G]claim,","“[D]Christ is born in [A7]Bethle[D]hem!”"],
+  ["[G]Hark! the herald [D]angels [G]sing,","“[D]Glory to the [A7]newborn [D]King!”",true],
+  ["[G]Christ, by highest [D]heaven a[G]dored,","[D]Christ, the ever[A7]lasting [D]Lord,","[G]Late in time be[D]hold Him [G]come,","[C]Offspring [G]of the [D]Virgin's [G]womb.","[D]Veiled in flesh the [G]Godhead [D]see;","[G]Hail the incar[D]nate De[G]ity,","[C]Pleased as [G]man with [D]man to [G]dwell,","[D]Jesus, our Em[A7]manu[D]el."]
  ]},
- {t:"O Come, All Ye Faithful", v:[
-  ["O come, all ye faithful,","Joyful and triumphant,","O come ye, O come ye to Bethlehem;","Come and behold Him,","Born the King of angels;"],
-  ["O come, let us adore Him,","O come, let us adore Him,","O come, let us adore Him,","Christ the Lord!",true],
-  ["Sing, choirs of angels,","Sing in exultation,","Sing, all ye citizens of heaven above;","Glory to God,","All glory in the highest;"]
+ {t:"O Come, All Ye Faithful", k:"G", v:[
+  ["[G]O come, all ye faithful,","[D]Joyful and tri[G]umphant,","O [D]come ye, O [G]come [D]ye to Beth[A]le[D]hem;","[G]Come and be[D]hold Him,","[C]Born the [G]King of [D]an[G]gels;"],
+  ["[G]O come, let us a[D]dore Him,","[G]O come, let us a[D]dore Him,","[G]O come, let us a[D]dore [G]Him,","[C]Christ [D]the [G]Lord!",true],
+  ["[G]Sing, choirs of angels,","[D]Sing in ex[G]ultation,","O [D]sing, all ye [G]citi[D]zens of [A]heaven a[D]bove;","[G]Glory to [D]God,","[C]All glory [G]in the [D]high[G]est;"]
  ]},
- {t:"We Wish You a Merry Christmas", v:[
-  ["We wish you a merry Christmas,","We wish you a merry Christmas,","We wish you a merry Christmas,","And a happy New Year!"],
-  ["Good tidings we bring","To you and your kin;","We wish you a merry Christmas","And a happy New Year!",true],
-  ["Oh, bring us a figgy pudding,","Oh, bring us a figgy pudding,","Oh, bring us a figgy pudding,","And a cup of good cheer!"]
+ {t:"We Wish You a Merry Christmas", k:"G", v:[
+  ["[G]We wish you a [C]merry [D]Christmas,","[D]We wish you a [E7]merry [Am]Christmas,","[Am]We wish you a [D]merry [B7]Christmas,","[Em]And a [C]happy [D]New [G]Year!"],
+  ["[G]Good [D]tidings we [Em]bring","To [D]you and your [A]kin;[D]","[G]We wish you a [C]merry [D]Christmas","And a [C]happy [D]New [G]Year!",true],
+  ["[G]Oh, bring us a [C]figgy [D]pudding,","[D]Oh, bring us a [E7]figgy [Am]pudding,","[Am]Oh, bring us a [D]figgy [B7]pudding,","[Em]And a [C]cup of [D]good [G]cheer!"]
  ]},
- {t:"The First Noel", v:[
-  ["The first Noel the angel did say","Was to certain poor shepherds in fields as they lay;","In fields where they lay keeping their sheep,","On a cold winter's night that was so deep."],
-  ["Noel, Noel, Noel, Noel,","Born is the King of Israel.",true],
-  ["They looked up and saw a star","Shining in the east, beyond them far,","And to the earth it gave great light,","And so it continued both day and night."]
+ {t:"The First Noel", k:"D", v:[
+  ["The [D]first No[A]el the [D]angel did [A]say","Was to [D]certain poor [A]shepherds in [D]fields as they [A]lay;","In [Bm]fields where [A]they [D]lay [G]keeping their [D]sheep,","On a [G]cold [D]winter's [A]night that was [D]so [A]deep.[D]"],
+  ["No[D]el, No[A]el, No[Bm]el, No[A]el,","[D]Born is the [A]King of [D]Is[A]ra[D]el.",true],
+  ["They [D]looked [A]up and [D]saw a [A]star","Shining [D]in the [A]east, be[D]yond them [A]far,","And [Bm]to the [A]earth it [D]gave [G]great [D]light,","And [G]so it con[D]tinued both [A]day and [D]night.[A][D]"]
  ]},
- {t:"O Holy Night", v:[
-  ["O holy night! The stars are brightly shining,","It is the night of the dear Saviour's birth.","Long lay the world in sin and error pining,","Till He appeared and the soul felt its worth.","A thrill of hope, the weary world rejoices,","For yonder breaks a new and glorious morn."],
-  ["Fall on your knees! O hear the angel voices!","O night divine, O night when Christ was born!","O night, O holy night, O night divine!",true]
+ {t:"O Holy Night", k:"C", v:[
+  ["[C]O holy night! The [F]stars are [C]brightly shining,","It is the [G]night of the dear [C]Saviour's birth.","[C]Long lay the [F]world in [C]sin and error pining,","Till [G]He ap[C]peared and the [G]soul felt its [C]worth.","A [F]thrill of [C]hope, the [G]weary world re[C]joices,","For [F]yonder [C]breaks a [G]new and [G7]glorious [C]morn."],
+  ["[F]Fall [C]on your [G]knees! O [C]hear the [G]angel [C]voices!","[F]O night di[C]vine, O [G]night when [C]Christ was [G]born!","O [F]night, O [C]holy [G]night, O [C]night di[G]vine![C]",true]
  ]},
- {t:"Away in a Manger", v:[
-  ["Away in a manger, no crib for a bed,","The little Lord Jesus laid down His sweet head.","The stars in the bright sky looked down where He lay,","The little Lord Jesus asleep on the hay."],
-  ["The cattle are lowing, the Baby awakes,","But little Lord Jesus, no crying He makes.","I love Thee, Lord Jesus! Look down from the sky,","And stay by my cradle till morning is nigh."],
-  ["Be near me, Lord Jesus; I ask Thee to stay","Close by me forever, and love me, I pray.","Bless all the dear children in Thy tender care,","And fit us for heaven, to live with Thee there."]
+ {t:"Away in a Manger", k:"G", v:[
+  ["A[G]way in a [C]manger, no [G]crib for a [D]bed,","The [G]little Lord [C]Jesus laid [G]down His sweet [D]head.","The [G]stars in the [C]bright sky looked [G]down where He [D]lay,","The [G]little Lord [C]Jesus a[D]sleep on the [G]hay."],
+  ["The [G]cattle are [C]lowing, the [G]Baby a[D]wakes,","But [G]little Lord [C]Jesus, no [G]crying He [D]makes.","I [G]love Thee, Lord [C]Jesus! Look [G]down from the [D]sky,","And [G]stay by my [C]cradle till [D]morning is [G]nigh."],
+  ["Be [G]near me, Lord [C]Jesus; I [G]ask Thee to [D]stay","Close [G]by me for[C]ever, and [G]love me, I [D]pray.","Bless [G]all the dear [C]children in [G]Thy tender [D]care,","And [G]fit us for [C]heaven, to [D]live with Thee [G]there."]
  ]},
- {t:"Angels We Have Heard on High", v:[
-  ["Angels we have heard on high,","Sweetly singing o'er the plains,","And the mountains in reply,","Echoing their joyous strains."],
-  ["Glo‐‐‐‐ria, in excelsis Deo!","Glo‐‐‐‐ria, in excelsis Deo!",true],
-  ["Come to Bethlehem and see","Him whose birth the angels sing;","Come, adore on bended knee","Christ the Lord, the newborn King."]
+ {t:"Angels We Have Heard on High", k:"G", v:[
+  ["[G]Angels we have [C]heard on [G]high,","Sweetly [D]singing [G]o'er the [D]plains,","[G]And the [C]mountains [G]in re[D]ply,","[G]Echoing [D]their [G]joyous [D]strains.[G]"],
+  ["[G]Glo‐‐‐‐ria, in ex[D]celsis [G]Deo!","[G]Glo‐‐‐‐ria, in ex[D]celsis [G]Deo!",true],
+  ["[G]Come to [C]Bethle[G]hem and see","[G]Him whose [D]birth the [G]angels [D]sing;","[G]Come, a[C]dore on [G]bended [D]knee","[G]Christ the [D]Lord, the [G]newborn [D]King.[G]"]
  ]},
- {t:"Jingle Bells", v:[
-  ["Dashing through the snow","In a one-horse open sleigh,","O'er the fields we go,","Laughing all the way;","Bells on bobtail ring,","Making spirits bright,","What fun it is to ride and sing","A sleighing song tonight!"],
-  ["Jingle bells, jingle bells,","Jingle all the way!","Oh what fun it is to ride","In a one-horse open sleigh! Hey!","Jingle bells, jingle bells,","Jingle all the way!","Oh what fun it is to ride","In a one-horse open sleigh!",true]
+ {t:"Jingle Bells", k:"G", v:[
+  ["[G]Dashing through the snow","In a [C]one-horse open [G]sleigh,","[Em]O'er the fields we [Am]go,","[D]Laughing all the [D7]way;","[G]Bells on bobtail ring,","[C]Making spirits [G]bright,","[E7]What fun it is to [Am]ride and sing","A [D7]sleighing song to[G]night!"],
+  ["[G]Jingle bells, jingle bells,","Jingle [C]all the [G]way!","[A7]Oh what fun it [D7]is to ride","In a [G]one-horse open sleigh! Hey!","[G]Jingle bells, jingle bells,","Jingle [C]all the [G]way!","[A7]Oh what fun it [D7]is to ride","In a [D7]one-horse open [G]sleigh!",true]
  ]},
- {t:"Deck the Halls", v:[
-  ["Deck the halls with boughs of holly,","Fa-la-la-la-la, la-la-la-la.","'Tis the season to be jolly,","Fa-la-la-la-la, la-la-la-la.","Don we now our gay apparel,","Fa-la-la, la-la-la, la-la-la.","Troll the ancient Yuletide carol,","Fa-la-la-la-la, la-la-la-la."],
-  ["See the blazing Yule before us,","Fa-la-la-la-la, la-la-la-la.","Strike the harp and join the chorus,","Fa-la-la-la-la, la-la-la-la.","Follow me in merry measure,","Fa-la-la, la-la-la, la-la-la.","While I tell of Yuletide treasure,","Fa-la-la-la-la, la-la-la-la."]
+ {t:"Deck the Halls", k:"G", v:[
+  ["[G]Deck the halls with [D]boughs of [G]holly,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[G]'Tis the season [D]to be [G]jolly,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[D]Don we [G]now our [D]gay ap[G]parel,","[C]Fa-la-[G]la, la-[D]la-la, [G]la-la-la.","[G]Troll the ancient [D]Yule-tide [G]carol,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la."],
+  ["[G]See the blazing [D]Yule be[G]fore us,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[G]Strike the harp and [D]join the [G]chorus,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[D]Follow [G]me in [D]merry [G]measure,","[C]Fa-la-[G]la, la-[D]la-la, [G]la-la-la.","[G]While I tell of [D]Yule-tide [G]treasure,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la."]
  ]},
- {t:"God Rest Ye Merry, Gentlemen", v:[
-  ["God rest ye merry, gentlemen,","Let nothing you dismay,","Remember Christ our Saviour","Was born on Christmas Day,","To save us all from Satan's power","When we were gone astray:"],
-  ["O tidings of comfort and joy,","Comfort and joy,","O tidings of comfort and joy!",true],
-  ["From God our heavenly Father","A blessed angel came,","And unto certain shepherds","Brought tidings of the same,","How that in Bethlehem was born","The Son of God by name:"]
+ {t:"God Rest Ye Merry, Gentlemen", k:"Em", v:[
+  ["[Em]God rest ye merry, [B7]gentle[Em]men,","Let [Am]nothing you dis[Em]may,","Re[G]member Christ our [D]Saviour","Was [G]born on Christmas [D]Day,","To [C]save us all from [G]Satan's [D]power","When [Em]we were [B7]gone a[Em]stray:"],
+  ["[G]O [D]tidings of [G]comfort and [D]joy,","[G]Comfort and [D]joy,","[C]O [G]tidings of [D]comfort and [Em]joy!",true],
+  ["From [Em]God our heavenly [B7]Fa[Em]ther","A [Am]blessed angel [Em]came,","And [G]unto certain [D]shepherds","Brought [G]tidings of the [D]same,","How [C]that in Bethle[G]hem was [D]born","The [Em]Son of [B7]God by [Em]name:"]
  ]},
- {t:"O Little Town of Bethlehem", v:[
-  ["O little town of Bethlehem,","How still we see thee lie!","Above thy deep and dreamless sleep","The silent stars go by;","Yet in thy dark streets shineth","The everlasting Light;","The hopes and fears of all the years","Are met in thee tonight."]
+ {t:"O Little Town of Bethlehem", k:"G", v:[
+  ["[G]O little [Em]town of [Am]Beth[D]lehem,","How [G]still we [Em]see thee [A7]lie![D]","A[G]bove thy [G7]deep and [C]dreamless sleep","The [G]silent [Em]stars [Am]go [D]by;","Yet [G]in thy [B7]dark streets [Em]shineth","The [C]ever[Am]lasting [G]Light;[D]","The [G]hopes and [Em]fears of [Am]all the [D]years","Are [G]met in [D]thee to[G]night."]
  ]},
- {t:"O Come, O Come, Emmanuel", v:[
-  ["O come, O come, Emmanuel,","And ransom captive Israel,","That mourns in lonely exile here","Until the Son of God appear."],
-  ["Rejoice! Rejoice! Emmanuel","Shall come to thee, O Israel.",true],
-  ["O come, Thou Day-spring, come and cheer","Our spirits by Thine advent here;","Disperse the gloomy clouds of night,","And death's dark shadows put to flight."]
+ {t:"O Come, O Come, Emmanuel", k:"Em", v:[
+  ["[Em]O come, O [D]come, Em[Em]manuel,","And [C]ransom [Am]captive [B7]Israel,","That [Em]mourns in [Am]lonely [G]exile [D]here","Un[Em]til the [Am]Son of [B7]God ap[Em]pear."],
+  ["Re[G]joice! Re[D]joice! Em[Em]manuel","Shall [Am]come to [B7]thee, O [Em]Israel.",true],
+  ["[Em]O come, Thou [D]Day-spring, [Em]come and cheer","Our [C]spirits [Am]by Thine [B7]advent here;","Dis[Em]perse the [Am]gloomy [G]clouds of [D]night,","And [Em]death's dark [Am]shadows [B7]put to [Em]flight."]
  ]},
- {t:"The Twelve Days of Christmas", v:[
-  ["On the first day of Christmas my true love gave to me:","A partridge in a pear tree."],
-  ["On the twelfth day of Christmas my true love gave to me:","Twelve drummers drumming, eleven pipers piping,","Ten lords a-leaping, nine ladies dancing,","Eight maids a-milking, seven swans a-swimming,","Six geese a-laying, five gold rings,","Four calling birds, three French hens,","Two turtle doves,","And a partridge in a pear tree!"]
+ {t:"The Twelve Days of Christmas", k:"G", v:[
+  ["On the [G]first day of Christmas my [D]true love [G]gave to me:","A [D7]partridge in a pear [G]tree."],
+  ["On the [G]twelfth day of Christmas my [D]true love [G]gave to me:","[D]Twelve drummers [G]drumming, [D]eleven pipers [G]piping,","[D]Ten lords a-[G]leaping, [D]nine ladies [G]dancing,","[D]Eight maids a-[G]milking, [D]seven swans a-[G]swimming,","[D]Six geese a-[G]laying, [D7]five [G]gold [D]rings,","[G]Four calling birds, [C]three French [G]hens,","[A7]Two turtle [D]doves,","And a [D7]partridge in a pear [G]tree!"]
  ]}
 ];
 
 var idx=-1;
 function el(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// Render one lyric line, turning [Chord] tokens into chords above the next syllable.
+function chordLine(text){
+  var parts=text.split(/(\[[^\]]+\])/);
+  var out='', pending='';
+  parts.forEach(function(p){
+    if(!p) return;
+    var m=p.match(/^\[([^\]]+)\]$/);
+    if(m){ pending=m[1]; return; }
+    out+=(pending?'<span class="c">'+esc(pending)+'</span>':'')+esc(p);
+    pending='';
+  });
+  if(pending) out+='<span class="c">'+esc(pending)+'</span>';
+  return out || '&nbsp;';
+}
+
 function bump(d){var fs=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'));fs=Math.max(14,Math.min(40,fs+d*2));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('carolfs',fs);}catch(e){}}
 (function(){try{var s=localStorage.getItem('carolfs');if(s)document.documentElement.style.setProperty('--fs',s+'px');}catch(e){}})();
+
+function applyChordState(){
+  var off=document.body.classList.contains('nochords');
+  el('chordBtn').classList.toggle('on',!off);
+  el('chordBtn').textContent=off?'🎸':'🎸';
+}
+function toggleChords(){
+  document.body.classList.toggle('nochords');
+  try{localStorage.setItem('carolchords',document.body.classList.contains('nochords')?'off':'on');}catch(e){}
+  applyChordState();
+}
+(function(){try{if(localStorage.getItem('carolchords')==='off')document.body.classList.add('nochords');}catch(e){}applyChordState();})();
 
 function renderGrid(){
   var g=el('grid');g.innerHTML='';
   CAROLS.forEach(function(c,i){
     var d=document.createElement('div');d.className='card';d.onclick=function(){open(i);};
-    d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+c.t+'</span>';
+    d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+c.t+'</span><span class="k">'+c.k+'</span>';
     g.appendChild(d);
   });
 }
 function open(i){
   idx=i;var c=CAROLS[i];
   el('rtitle').textContent=c.t;
+  el('rkey').textContent='Key of '+c.k+'  ·  🎸 chords '+(document.body.classList.contains('nochords')?'off':'on');
   var b=el('rbody');b.innerHTML='';
   c.v.forEach(function(verse){
     var refrain=verse[verse.length-1]===true;
     var lines=refrain?verse.slice(0,-1):verse;
     var div=document.createElement('div');div.className='verse'+(refrain?' refrain':'');
-    div.innerHTML=(refrain?'<span class="vn">Refrain</span>':'')+lines.join('<br>');
+    div.innerHTML=(refrain?'<span class="vn">Refrain</span>':'')+lines.map(chordLine).join('<br>');
     b.appendChild(div);
   });
   el('list').style.display='none';el('reader').style.display='block';
@@ -179,7 +222,7 @@ function showList(){
   el('back').style.display='none';el('navbar').style.display='none';
   el('htitle').textContent='🎄 Caroling Lyrics';window.scrollTo(0,0);
 }
-document.addEventListener('keydown',function(e){if(idx<0)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')showList();});
+document.addEventListener('keydown',function(e){if(idx<0)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')showList();if(e.key==='c'||e.key==='C')toggleChords();});
 renderGrid();
 </script>
 </body></html>
