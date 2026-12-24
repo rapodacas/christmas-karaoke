@@ -86,73 +86,73 @@
 // k = suggested easy key. Last array element === true marks a refrain/chorus.
 const CAROLS = [
  {t:"Silent Night", k:"C", v:[
-  ["[C]Silent night, holy night,","All is [G7]calm, all is [C]bright","[F]Round yon Virgin [C]Mother and Child,","[F]Holy Infant so [C]tender and mild,","[G7]Sleep in heavenly [C]peace,","[G7]Sleep in [C]heavenly peace."],
+  ["[C]Silent night, holy night,","All is [G7]calm, all is [C]bright,","[F]Round yon Virgin [C]Mother and Child,","[F]Holy Infant so [C]tender and mild,","[G7]Sleep in heavenly [C]peace,","[G7]Sleep in [C]heavenly peace."],
   ["[C]Silent night, holy night,","[G7]Shepherds quake at the [C]sight;","[F]Glories stream from [C]heaven afar,","[F]Heavenly hosts sing [C]Alleluia;","[G7]Christ the Saviour is [C]born,","[G7]Christ the [C]Saviour is born!"],
   ["[C]Silent night, holy night,","[G7]Son of God, love's pure [C]light.","[F]Radiant beams from [C]Thy holy face,","[F]With the dawn of re[C]deeming grace,","[G7]Jesus, Lord, at Thy [C]birth,","[G7]Jesus, [C]Lord, at Thy birth."]
  ]},
  {t:"Joy to the World", k:"D", v:[
-  ["[D]Joy to the world! The Lord is come;","Let earth re[A]ceive her [D]King;","Let every [G]heart pre[D]pare Him room,","And [A]heaven and nature [D]sing,","And [A]heaven and nature [D]sing,","And [D]heaven, and [A]heaven and nature [D]sing."],
-  ["[D]Joy to the earth! The Saviour reigns;","Let men their [A]songs em[D]ploy;","While fields and [G]floods, rocks, [D]hills and plains","Re[A]peat the sounding [D]joy,","Re[A]peat the sounding [D]joy,","Re[D]peat, re[A]peat the sounding [D]joy."],
-  ["[D]He rules the world with truth and grace,","And makes the [A]nations [D]prove","The glories [G]of His [D]righteousness,","And [A]wonders of His [D]love,","And [A]wonders of His [D]love,","And [D]wonders, [A]wonders of His [D]love."]
+  ["[D]Joy to the world! The Lord is come;","Let earth re[A7]ceive her [D]King;","Let every heart pre[A7]pare Him [D]room,","And [D]heaven and [A7]nature [D]sing,","And [D]heaven and [A7]nature [D]sing,","And [D]heaven, and [G]heaven and [A7]nature [D]sing."],
+  ["[D]Joy to the earth! The Saviour reigns;","Let men their [A7]songs em[D]ploy;","While fields and floods, rocks, [A7]hills and [D]plains","Re[D]peat the [A7]sounding [D]joy,","Re[D]peat the [A7]sounding [D]joy,","Re[D]peat, re[G]peat the [A7]sounding [D]joy."],
+  ["[D]He rules the world with truth and grace,","And makes the [A7]nations [D]prove","The glories of His [A7]righteous[D]ness,","And [D]wonders [A7]of His [D]love,","And [D]wonders [A7]of His [D]love,","And [D]wonders, [G]wonders [A7]of His [D]love."]
  ]},
  {t:"Hark! The Herald Angels Sing", k:"G", v:[
-  ["[G]Hark! the herald [D]angels [G]sing,","“[D]Glory to the [A7]newborn [D]King;","[G]Peace on earth, and [D]mercy [G]mild,","[C]God and [G]sinners re[D]con[G]ciled!”","[D]Joyful, all ye [G]nations [D]rise,","[G]Join the triumph [D]of the [G]skies;","[C]With th'an[G]gelic [D]host pro[G]claim,","“[D]Christ is born in [A7]Bethle[D]hem!”"],
-  ["[G]Hark! the herald [D]angels [G]sing,","“[D]Glory to the [A7]newborn [D]King!”",true],
-  ["[G]Christ, by highest [D]heaven a[G]dored,","[D]Christ, the ever[A7]lasting [D]Lord,","[G]Late in time be[D]hold Him [G]come,","[C]Offspring [G]of the [D]Virgin's [G]womb.","[D]Veiled in flesh the [G]Godhead [D]see;","[G]Hail the incar[D]nate De[G]ity,","[C]Pleased as [G]man with [D]man to [G]dwell,","[D]Jesus, our Em[A7]manu[D]el."]
+  ["[G]Hark! the herald [D]angels [G]sing,","“[D7]Glory to the newborn [G]King;","[G]Peace on earth, and [D]mercy [G]mild,","[C]God and [G]sinners re[D7]con[G]ciled!”","[D]Joyful, all ye [G]nations rise,","[D]Join the triumph [G]of the skies;","[C]With th'an[G]gelic [C]host pro[G]claim,","“[C]Christ is [G]born in [D7]Bethle[G]hem!”"],
+  ["[G]Hark! the herald [D]angels [G]sing,","“[D7]Glory to the newborn [G]King!”",true],
+  ["[G]Christ, by highest [D]heaven a[G]dored,","[D7]Christ, the everlasting [G]Lord,","[G]Late in time be[D]hold Him [G]come,","[C]Offspring [G]of the [D7]Virgin's [G]womb.","[D]Veiled in flesh the [G]Godhead see;","[D]Hail th'incar[G]nate Deity,","[C]Pleased as [G]man with [C]man to [G]dwell,","“[C]Jesus, [G]our Em[D7]manu[G]el!”"]
  ]},
  {t:"O Come, All Ye Faithful", k:"G", v:[
-  ["[G]O come, all ye faithful,","[D]Joyful and tri[G]umphant,","O [D]come ye, O [G]come [D]ye to Beth[A]le[D]hem;","[G]Come and be[D]hold Him,","[C]Born the [G]King of [D]an[G]gels;"],
-  ["[G]O come, let us a[D]dore Him,","[G]O come, let us a[D]dore Him,","[G]O come, let us a[D]dore [G]Him,","[C]Christ [D]the [G]Lord!",true],
-  ["[G]Sing, choirs of angels,","[D]Sing in ex[G]ultation,","O [D]sing, all ye [G]citi[D]zens of [A]heaven a[D]bove;","[G]Glory to [D]God,","[C]All glory [G]in the [D]high[G]est;"]
+  ["[G]O come, all ye [D]faithful,","[G]Joyful and tri[D]umphant,","O [D]come ye, O [G]come ye to [D]Beth[A7]le[D]hem;","[G]Come and be[C]hold Him,","[G]Born the King of [D]an[G]gels;"],
+  ["[G]O come, let us a[D]dore Him,","[G]O come, let us a[D]dore Him,","[G]O come, let us a[C]dore [G]Him,","[D7]Christ [G]the [D]Lord!",true],
+  ["[G]Sing, choirs of [D]angels,","[G]Sing in exul[D]tation,","O [D]sing, all ye [G]citizens of [D]heaven a[A7]bove;[D]","[G]Glory to [C]God,","[G]All glory in the [D]high[G]est;"]
  ]},
  {t:"We Wish You a Merry Christmas", k:"G", v:[
-  ["[G]We wish you a [C]merry [D]Christmas,","[D]We wish you a [E7]merry [Am]Christmas,","[Am]We wish you a [D]merry [B7]Christmas,","[Em]And a [C]happy [D]New [G]Year!"],
-  ["[G]Good [D]tidings we [Em]bring","To [D]you and your [A]kin;[D]","[G]We wish you a [C]merry [D]Christmas","And a [C]happy [D]New [G]Year!",true],
-  ["[G]Oh, bring us a [C]figgy [D]pudding,","[D]Oh, bring us a [E7]figgy [Am]pudding,","[Am]Oh, bring us a [D]figgy [B7]pudding,","[Em]And a [C]cup of [D]good [G]cheer!"]
+  ["[G]We wish you a [C]merry Christmas,","[E7]We wish you a [Am]merry Christmas,","[D7]We wish you a [B7]merry Christmas,","[Em]And a [C]happy [D7]New [G]Year!"],
+  ["Good [G]tidings we [D]bring to [Em]you and your [A7]kin;[D]","[G]We wish you a [C]merry Christmas and a [D7]happy New [G]Year!",true],
+  ["[G]Oh, bring us some [C]figgy pudding,","[E7]Oh, bring us some [Am]figgy pudding,","[D7]Oh, bring us some [B7]figgy pudding,","[Em]And [C]bring it [D7]out [G]here!"]
  ]},
  {t:"The First Noel", k:"D", v:[
-  ["The [D]first No[A]el the [D]angel did [A]say","Was to [D]certain poor [A]shepherds in [D]fields as they [A]lay;","In [Bm]fields where [A]they [D]lay [G]keeping their [D]sheep,","On a [G]cold [D]winter's [A]night that was [D]so [A]deep.[D]"],
-  ["No[D]el, No[A]el, No[Bm]el, No[A]el,","[D]Born is the [A]King of [D]Is[A]ra[D]el.",true],
-  ["They [D]looked [A]up and [D]saw a [A]star","Shining [D]in the [A]east, be[D]yond them [A]far,","And [Bm]to the [A]earth it [D]gave [G]great [D]light,","And [G]so it con[D]tinued both [A]day and [D]night.[A][D]"]
+  ["The [D]first No[A]el the [D]angel did [A]say","Was to [D]certain poor [A]shepherds in [Bm]fields as they [A]lay;","In [G]fields where they [D]lay, keeping their [G]sheep,","On a [D]cold winter's [A]night that was [D]so deep."],
+  ["No[D]el, No[A]el, No[D]el, No[A]el,","[G]Born is the [D]King of [A]Is[D]rael.",true],
+  ["They [D]looked up and [A]saw a [D]star","Shining [A]in the [D]east, be[A]yond them [Bm]far,[A]","And [G]to the earth it [D]gave great [G]light,","And [D]so it con[A]tinued both day and [D]night."]
  ]},
  {t:"O Holy Night", k:"C", v:[
-  ["[C]O holy night! The [F]stars are [C]brightly shining,","It is the [G]night of the dear [C]Saviour's birth.","[C]Long lay the [F]world in [C]sin and error pining,","Till [G]He ap[C]peared and the [G]soul felt its [C]worth.","A [F]thrill of [C]hope, the [G]weary world re[C]joices,","For [F]yonder [C]breaks a [G]new and [G7]glorious [C]morn."],
-  ["[F]Fall [C]on your [G]knees! O [C]hear the [G]angel [C]voices!","[F]O night di[C]vine, O [G]night when [C]Christ was [G]born!","O [F]night, O [C]holy [G]night, O [C]night di[G]vine![C]",true]
+  ["[C]O holy night, the [F]stars are [C]brightly shining,","It is the [G7]night of the dear [C]Saviour's birth.","[C]Long lay the [F]world in [C]sin and error pining,","Till [G]He ap[C]peared and the [G]soul felt its [C]worth.","A [F]thrill of hope, the [C]weary world re[G7]joices,","For [F]yonder [C]breaks a [G7]new and glorious [C]morn."],
+  ["[F]Fall on your [C]knees! O [G]hear the angel [C]voices!","[F]O night di[C]vine, O [G]night when [C]Christ was [G]born!","O [F]night, O [C]holy [G]night, O [C]night di[G]vine![C]",true]
  ]},
  {t:"Away in a Manger", k:"G", v:[
-  ["A[G]way in a [C]manger, no [G]crib for a [D]bed,","The [G]little Lord [C]Jesus laid [G]down His sweet [D]head.","The [G]stars in the [C]bright sky looked [G]down where He [D]lay,","The [G]little Lord [C]Jesus a[D]sleep on the [G]hay."],
-  ["The [G]cattle are [C]lowing, the [G]Baby a[D]wakes,","But [G]little Lord [C]Jesus, no [G]crying He [D]makes.","I [G]love Thee, Lord [C]Jesus! Look [G]down from the [D]sky,","And [G]stay by my [C]cradle till [D]morning is [G]nigh."],
-  ["Be [G]near me, Lord [C]Jesus; I [G]ask Thee to [D]stay","Close [G]by me for[C]ever, and [G]love me, I [D]pray.","Bless [G]all the dear [C]children in [G]Thy tender [D]care,","And [G]fit us for [C]heaven, to [D]live with Thee [G]there."]
+  ["A[G]way in a [C]manger, no [G]crib for a [D]bed,","The [G]little Lord [C]Jesus laid [G]down His sweet [D]head;[G]","The [D]stars in the [G]sky looked [C]down where He [G]lay,","The [G]little Lord [C]Jesus a[D]sleep on the [G]hay."],
+  ["The [G]cattle are [C]lowing, the [G]Baby a[D]wakes,","But [G]little Lord [C]Jesus, no [G]crying He [D]makes.","I [D]love Thee, Lord [G]Jesus! Look [C]down from the [G]sky,","And [G]stay by my [C]cradle till [D]morning is [G]nigh."],
+  ["Be [G]near me, Lord [C]Jesus; I [G]ask Thee to [D]stay","Close [G]by me for[C]ever, and [G]love me, I [D]pray;[G]","Bless [D]all the dear [G]children in [C]Thy tender [G]care,","And [G]fit us for [C]heaven, to [D]live with Thee [G]there."]
  ]},
  {t:"Angels We Have Heard on High", k:"G", v:[
-  ["[G]Angels we have [C]heard on [G]high,","Sweetly [D]singing [G]o'er the [D]plains,","[G]And the [C]mountains [G]in re[D]ply,","[G]Echoing [D]their [G]joyous [D]strains.[G]"],
-  ["[G]Glo‐‐‐‐ria, in ex[D]celsis [G]Deo!","[G]Glo‐‐‐‐ria, in ex[D]celsis [G]Deo!",true],
-  ["[G]Come to [C]Bethle[G]hem and see","[G]Him whose [D]birth the [G]angels [D]sing;","[G]Come, a[C]dore on [G]bended [D]knee","[G]Christ the [D]Lord, the [G]newborn [D]King.[G]"]
+  ["[G]Angels we have heard on high,","Sweetly [D]singing [G]o'er the plains,","[G]And the mountains in re[D]ply,","Echoing [G]their joyous [D]strains.[G]"],
+  ["[G]Glo[C]o[G]o[D]ria, in ex[G]celsis [D]De[G]o!","[G]Glo[C]o[G]o[D]ria, in ex[G]celsis [D]De[G]o!",true],
+  ["[G]Come to Bethlehem and see","[G]Him whose [D]birth the [G]angels sing;","[G]Come, adore on bended knee,","[G]Christ the [D]Lord, the [G]newborn King.[G]"]
  ]},
  {t:"Jingle Bells", k:"G", v:[
-  ["[G]Dashing through the snow","In a [C]one-horse open [G]sleigh,","[Em]O'er the fields we [Am]go,","[D]Laughing all the [D7]way;","[G]Bells on bobtail ring,","[C]Making spirits [G]bright,","[E7]What fun it is to [Am]ride and sing","A [D7]sleighing song to[G]night!"],
+  ["[G]Dashing through the snow,","In a [C]one-horse open [G]sleigh,","[Em]O'er the fields we [A7]go,","[D]Laughing all the [D7]way;","[G]Bells on bobtail ring,","Making [C]spirits [G]bright,","[E7]What fun it is to ride and sing,","A [A7]sleighing [D7]song to[G]night!"],
   ["[G]Jingle bells, jingle bells,","Jingle [C]all the [G]way!","[A7]Oh what fun it [D7]is to ride","In a [G]one-horse open sleigh! Hey!","[G]Jingle bells, jingle bells,","Jingle [C]all the [G]way!","[A7]Oh what fun it [D7]is to ride","In a [D7]one-horse open [G]sleigh!",true]
  ]},
  {t:"Deck the Halls", k:"G", v:[
-  ["[G]Deck the halls with [D]boughs of [G]holly,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[G]'Tis the season [D]to be [G]jolly,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[D]Don we [G]now our [D]gay ap[G]parel,","[C]Fa-la-[G]la, la-[D]la-la, [G]la-la-la.","[G]Troll the ancient [D]Yule-tide [G]carol,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la."],
-  ["[G]See the blazing [D]Yule be[G]fore us,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[G]Strike the harp and [D]join the [G]chorus,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la.","[D]Follow [G]me in [D]merry [G]measure,","[C]Fa-la-[G]la, la-[D]la-la, [G]la-la-la.","[G]While I tell of [D]Yule-tide [G]treasure,","[D]Fa-la-la-la-[G]la, la-[D]la-la-[G]la."]
+  ["[G]Deck the halls with [D]boughs of [G]holly,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]","[G]'Tis the season [D]to be [G]jolly,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]","[D]Don we [G]now our [D]gay ap[G]parel,","Fa-la-[C]la, la-[D]la-[G]la, la-la-[D]la.","[G]Troll the ancient [D]Yule-tide [G]carol,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]"],
+  ["[G]See the blazing [D]Yule be[G]fore us,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]","[G]Strike the harp and [D]join the [G]chorus,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]","[D]Follow [G]me in [D]merry [G]measure,","Fa-la-[C]la, la-[D]la-[G]la, la-la-[D]la.","[G]While I tell of [D]Yule-tide [G]treasure,","Fa-la-la-la-[D]la, la-[G]la-la-[D]la.[G]"]
  ]},
  {t:"God Rest Ye Merry, Gentlemen", k:"Em", v:[
-  ["[Em]God rest ye merry, [B7]gentle[Em]men,","Let [Am]nothing you dis[Em]may,","Re[G]member Christ our [D]Saviour","Was [G]born on Christmas [D]Day,","To [C]save us all from [G]Satan's [D]power","When [Em]we were [B7]gone a[Em]stray:"],
-  ["[G]O [D]tidings of [G]comfort and [D]joy,","[G]Comfort and [D]joy,","[C]O [G]tidings of [D]comfort and [Em]joy!",true],
-  ["From [Em]God our heavenly [B7]Fa[Em]ther","A [Am]blessed angel [Em]came,","And [G]unto certain [D]shepherds","Brought [G]tidings of the [D]same,","How [C]that in Bethle[G]hem was [D]born","The [Em]Son of [B7]God by [Em]name:"]
+  ["[Em]God rest ye merry, [B7]gentle[Em]men,","Let [Am]nothing you dis[Em]may,","Re[G]member Christ our [D]Saviour","Was [G]born on Christmas [D]Day,","To [C]save us all from [G]Satan's power","When [Am]we were gone a[B7]stray;[Em]"],
+  ["[G]O [D]tidings of [G]comfort and [D]joy,","[C]comfort and [D]joy;","[G]O [D]tidings of [C]comfort [D]and [Em]joy!",true],
+  ["From [Em]God our heavenly [B7]Fa[Em]ther","A [Am]blessèd angel [Em]came,","And [G]unto certain [D]shepherds","Brought [G]tidings of the [D]same,","How [C]that in Bethle[G]hem was born","The [Am]Son of God by [B7]name;[Em]"]
  ]},
  {t:"O Little Town of Bethlehem", k:"G", v:[
-  ["[G]O little [Em]town of [Am]Beth[D]lehem,","How [G]still we [Em]see thee [A7]lie![D]","A[G]bove thy [G7]deep and [C]dreamless sleep","The [G]silent [Em]stars [Am]go [D]by;","Yet [G]in thy [B7]dark streets [Em]shineth","The [C]ever[Am]lasting [G]Light;[D]","The [G]hopes and [Em]fears of [Am]all the [D]years","Are [G]met in [D]thee to[G]night."]
+  ["[G]O little town of [C]Bethle[G]hem,","How [Am]still we [D]see thee [G]lie;","A[G]bove thy deep and [C]dreamless [G]sleep","The [Am]silent [D]stars go [G]by;","Yet [G]in thy dark streets [C]shin[G]eth","The [Am]ever[D]lasting [G]Light;","The [G]hopes and fears of [C]all the [G]years","Are [Am]met in [D]thee to[G]night."]
  ]},
  {t:"O Come, O Come, Emmanuel", k:"Em", v:[
-  ["[Em]O come, O [D]come, Em[Em]manuel,","And [C]ransom [Am]captive [B7]Israel,","That [Em]mourns in [Am]lonely [G]exile [D]here","Un[Em]til the [Am]Son of [B7]God ap[Em]pear."],
-  ["Re[G]joice! Re[D]joice! Em[Em]manuel","Shall [Am]come to [B7]thee, O [Em]Israel.",true],
-  ["[Em]O come, Thou [D]Day-spring, [Em]come and cheer","Our [C]spirits [Am]by Thine [B7]advent here;","Dis[Em]perse the [Am]gloomy [G]clouds of [D]night,","And [Em]death's dark [Am]shadows [B7]put to [Em]flight."]
+  ["[Em]O come, O [D]come, Emm[Em]anuel,","And [G]ransom [Em]captive [Am]Isra[B7]el,[Em]","That [G]mourns in [D]lonely [G]exile [C]here","Un[Am]til the [Em]Son of [B7]God ap[Em]pear."],
+  ["Re[G]joice! Re[D]joice! Em[Em]manuel","Shall [Am]come to thee, O [B7]Isra[Em]el.",true],
+  ["[Em]O come, Thou [D]Day-spring, [Em]come and cheer","Our [G]spirits [Em]by Thine [Am]advent [B7]here;[Em]","Dis[G]perse the [D]gloomy [G]clouds of [C]night,","And [Am]death's dark [Em]shadows [B7]put to [Em]flight."]
  ]},
  {t:"The Twelve Days of Christmas", k:"G", v:[
-  ["On the [G]first day of Christmas my [D]true love [G]gave to me:","A [D7]partridge in a pear [G]tree."],
-  ["On the [G]twelfth day of Christmas my [D]true love [G]gave to me:","[D]Twelve drummers [G]drumming, [D]eleven pipers [G]piping,","[D]Ten lords a-[G]leaping, [D]nine ladies [G]dancing,","[D]Eight maids a-[G]milking, [D]seven swans a-[G]swimming,","[D]Six geese a-[G]laying, [D7]five [G]gold [D]rings,","[G]Four calling birds, [C]three French [G]hens,","[A7]Two turtle [D]doves,","And a [D7]partridge in a pear [G]tree!"]
+  ["On the [G]first day of Christmas my [D]true love gave to [G]me:","A [D7]partridge in a pear [G]tree."],
+  ["On the [G]twelfth day of Christmas my [D7]true love gave to [G]me:","[G]Twelve drummers drumming, [D]eleven pipers piping,","[G]Ten lords a-leaping, [D]nine ladies dancing,","[G]Eight maids a-milking, [D]seven swans a-swimming,","[G]Six geese a-laying, [D7]five gold [G]rings;","[C]Four calling [G]birds, [A7]three French [D]hens,","[D7]Two turtle doves, and a","[G]partridge in a [D7]pear [G]tree!"]
  ]}
 ];
 
